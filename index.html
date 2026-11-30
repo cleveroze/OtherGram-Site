@@ -1,257 +1,149 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>OtherGram — open-source форк Telegram для Android</title>
-  <meta name="description" content="OtherGram — open-source форк Telegram для Android: темы и палитры, градиент профиля, бейджи, плагины exteraGram, шрифты и праздничные снежинки.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fbf5ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#17120e" media="(prefers-color-scheme: dark)">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="OtherGram">
-  <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="OtherGram — Telegram, каким он должен быть">
-  <meta property="og:description" content="Open-source форк Telegram для Android с гибкой настройкой внешнего вида.">
-  <!-- После публикации раскомментируйте и укажите полные адреса:
-  <meta property="og:url" content="https://ВАШ-ДОМЕН/">
-  <meta property="og:image" content="https://ВАШ-ДОМЕН/og.png">
-  <meta name="twitter:image" content="https://ВАШ-ДОМЕН/og.png">
-  -->
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="OtherGram — Telegram, каким он должен быть">
-  <meta name="twitter:description" content="Open-source форк Telegram для Android с гибкой настройкой внешнего вида.">
-
-  <!-- Иконка вкладки: ваш логотип, встроен в файл -->
-  <link rel="icon" type="image/png" href="data:image/png;base64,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">
-  <link rel="apple-touch-icon" href="data:image/png;base64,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">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OtherGram — Telegram, каким он должен быть</title>
+<meta name="description" content="OtherGram — open-source форк Telegram для Android: темы и палитры, градиент профиля, бейджи, плагины exteraGram, шрифты и праздничные снежинки.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF8F1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#main">К содержимому</a>
-
-  <div class="bg" aria-hidden="true">
-    <div class="bg-layer" data-depth="0.12"><span class="blob blob-a"></span></div>
-    <div class="bg-layer" data-depth="-0.08"><span class="blob blob-b"></span></div>
-    <div class="bg-layer" data-depth="0.05"><span class="blob blob-c"></span></div>
-  </div>
-
-  <div class="progress" aria-hidden="true"></div>
-
-  <header class="header">
-    <div class="bar">
-      <a class="brand" href="#top">
-        <svg class="logo logo-sm" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
-  <defs><clipPath id="clip-head"><rect width="512" height="512" rx="119"/></clipPath></defs>
-  <g clip-path="url(#clip-head)">
-    <rect width="512" height="512" fill="#dfcbb2"/>
-    <path class="logo-patch p1" fill="#c2aa93" d="M0 0H311C307 4 308 10 309 16L319 46C321 55 319 62 313 68L288 89C283 93 281 98 281 104L279 135C278 144 273 150 265 153L235 163C229 165 224 169 222 174L208 204C204 211 198 215 190 215L156 214C150 214 145 216 141 220L118 242C111 247 103 248 96 245L66 233C60 231 54 231 49 233L17 246C11 249 5 248 0 245Z"/>
-    <path class="logo-patch p3" fill="#c7aa91" d="M170 512C173 506 177 503 183 501L194 498C200 496 204 493 207 487L212 478C216 472 221 468 228 468L244 469C249 469 253 467 256 464L266 456C272 451 280 450 287 453L298 458C303 459 307 459 312 457L323 453C330 450 339 451 345 456L360 468L371 486C374 492 374 498 372 503L369 512Z"/>
-    <path class="logo-patch p2" fill="#77604d" d="M512 275L506 274C498 272 491 276 487 281L474 300C471 305 466 308 460 309L439 312C431 314 424 319 422 327L417 348C415 354 412 358 407 361L388 372C381 376 377 383 378 392L381 414C382 420 380 426 376 430L363 446C358 452 357 460 360 467L371 486C374 492 374 498 372 503L369 512H512Z"/>
-    <circle class="logo-dot d1" cx="172" cy="256" r="30" fill="#c5a88e"/>
-    <circle class="logo-dot d2" cx="256" cy="256" r="30" fill="#a98a72"/>
-    <circle class="logo-dot d3" cx="340" cy="256" r="30" fill="#87654a"/>
-  </g>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+  <symbol id="i-contrast" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20zm0-2V4a8 8 0 1 0 0 16z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"/></symbol>
+  <symbol id="i-font" viewBox="0 0 24 24"><path d="M9.93 13.5h4.14L12 7.98zM20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-4.05 16.5l-1.14-3H9.17l-1.12 3H5.96l5.11-13h1.86l5.11 13h-2.09z"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M11 2h2v7.17l5.07-5.07 1.41 1.41L14.41 10.6H22v2h-7.59l5.07 5.07-1.41 1.41L13 14.01V22h-2v-7.99l-5.07 5.07-1.41-1.41L9.59 12.6H2v-2h7.59L4.52 5.51l1.41-1.41L11 9.17z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.88 0-.33-.75-.31-.78C8.48 10.94 10.42 7.54 13.01 3h1l-1 7h3.51c.4 0 .62.19.4.66C12.97 17.55 11 21 11 21z"/></symbol>
+  <symbol id="i-seal" viewBox="0 0 24 24"><path d="M12 1L14.41 3.02L17.5 2.47L18.58 5.42L21.53 6.5L20.98 9.59L23 12L20.98 14.41L21.53 17.5L18.58 18.58L17.5 21.53L14.41 20.98L12 23L9.59 20.98L6.5 21.53L5.42 18.58L2.47 17.5L3.02 14.41L1 12L3.02 9.59L2.47 6.5L5.42 5.42L6.5 2.47L9.59 3.02Z"/></symbol>
 </svg>
-        <span>OtherGram</span>
-      </a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav" id="nav" aria-label="Основное меню">
-        <div class="nav-links">
-          <span class="nav-indicator" aria-hidden="true"></span>
-          <a href="#features">Возможности</a>
-          <a href="#badges">Бейджи</a>
-          <a href="#support">Поддержать</a>
-        </div>
-        <a class="btn btn-primary btn-small" href="https://github.com/cleveroze/OtherGram/releases/latest" target="_blank" rel="noopener">Скачать</a>
-      </nav>
+
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <button class="icon-btn rpl menu-only" id="menuBtn" aria-label="Открыть меню" aria-controls="drawer" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    <a class="title" href="#top"><span class="logo-img" role="img" aria-label="Логотип OtherGram"></span>OtherGram</a>
+    <nav class="top-links" aria-label="Разделы сайта">
+      <a class="rpl" href="#features">Возможности</a>
+      <a class="rpl" href="#badges">Бейджи</a>
+      <a class="rpl" href="#support">Поддержать</a>
+      <a class="rpl" href="https://github.com/cleveroze/OtherGram" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="icon-btn rpl" id="themeBtn" aria-label="Сменить тему"><svg><use href="#i-contrast"/></svg></button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Меню">
+  <div class="drawer-head"><span class="logo-img" role="img" aria-label="Логотип OtherGram"></span><div><strong>OtherGram</strong><span>Telegram для Android</span></div></div>
+  <a class="nav-item" href="#top"><svg><use href="#i-home"/></svg>Главная</a>
+  <a class="nav-item" href="#features"><svg><use href="#i-palette"/></svg>Возможности</a>
+  <a class="nav-item" href="#badges"><svg><use href="#i-badge"/></svg>Бейджи</a>
+  <a class="nav-item" href="#support"><svg><use href="#i-heart"/></svg>Поддержать</a>
+  <hr>
+  <a class="nav-item nav-download" href="https://github.com/cleveroze/OtherGram/releases/latest" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg>Скачать</a>
+  <a class="nav-item" href="https://t.me/OtherReleases" target="_blank" rel="noopener"><svg><use href="#i-send"/></svg>Канал с релизами</a>
+  <a class="nav-item" href="https://github.com/cleveroze/OtherGram" target="_blank" rel="noopener"><svg><use href="#i-code"/></svg>GitHub</a>
+</nav>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <span class="logo-img" role="img" aria-label="Логотип OtherGram"></span>
+      <span class="label-chip"><svg><use href="#i-bolt"/></svg>Open-source форк Telegram для Android</span>
+      <h1>Telegram, каким он <span class="accent">должен быть</span></h1>
+      <p class="lead">Привычный мессенджер, который проще настроить под себя: цвета, профиль, шрифты и плагины.</p>
+      <div class="btn-row">
+        <a class="btn btn-filled rpl" href="https://github.com/cleveroze/OtherGram/releases/latest" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg>Скачать OtherGram</a>
+        <a class="btn btn-tonal rpl" href="https://t.me/OtherReleases" target="_blank" rel="noopener"><svg><use href="#i-send"/></svg>Канал с релизами</a>
+      </div>
+      <p class="version-line" id="og-version" hidden>Последняя версия: <strong id="og-version-tag">—</strong> <span id="og-version-meta"></span></p>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="hero wrap" id="top">
-      <div class="hero-text">
-        <p class="eyebrow enter" style="--i:0"><span class="pulse"></span>Open-source форк Telegram для Android</p>
-        <h1 aria-label="Telegram, каким он должен быть">
-          <span aria-hidden="true">
-            <span class="word" style="--i:1">Telegram,</span>
-            <span class="word" style="--i:2">каким</span>
-            <span class="word" style="--i:3">он</span>
-            <span class="word accent" style="--i:4">должен</span>
-            <span class="word accent" style="--i:5">быть</span>
-          </span>
-        </h1>
-        <p class="lead enter" style="--i:6">Привычный мессенджер, который проще настроить под себя: цвета, профиль, шрифты и плагины.</p>
-        <div class="actions enter" style="--i:7">
-          <a class="btn btn-primary magnetic" href="https://github.com/cleveroze/OtherGram/releases/latest" target="_blank" rel="noopener">
-            <svg class="ico ico-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
-            Скачать OtherGram
-          </a>
-          <a class="btn btn-tonal magnetic" href="https://t.me/OtherReleases" target="_blank" rel="noopener">Канал с релизами</a>
+    <div class="hero-visual" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span>
+      <div class="phone"><div class="screen">
+        <div class="chat-head"><span class="logo-img"></span><div>Чат OtherGram<small>пример интерфейса</small></div></div>
+        <div class="chat-body">
+          <div class="msg in"><div class="who">Алина <span class="og-badge sm"><svg class="seal" viewBox="0 0 24 24"><use href="#i-seal"/><path class="tick" d="M7.6 12.3l3 3 5.8-6"/></svg>Developer</span></div>Привет! Это тот же Telegram, только в бежевом</div>
+          <div class="msg out">А что за значок рядом с именем?</div>
+          <div class="msg in"><div class="who">Макс <span class="og-badge sm"><svg class="seal" viewBox="0 0 24 24"><use href="#i-seal"/><path class="tick" d="M7.6 12.3l3 3 5.8-6"/></svg>Tester</span></div>Бейдж. Его видно всем в OtherGram</div>
+          <div class="msg out">Красиво, качаю</div>
         </div>
-      </div>
-
-      <div class="stage enter" style="--i:3" aria-hidden="true">
-        <div class="stage-inner">
-          <span class="halo halo-1"></span>
-          <span class="halo halo-2"></span>
-          <span class="orbit"><i></i><i></i><i></i></span>
-          <div class="morph-logo"><svg class="logo logo-xl" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
-  <defs><clipPath id="clip-hero"><rect width="512" height="512" rx="119"/></clipPath></defs>
-  <g clip-path="url(#clip-hero)">
-    <rect width="512" height="512" fill="#dfcbb2"/>
-    <path class="logo-patch p1" fill="#c2aa93" d="M0 0H311C307 4 308 10 309 16L319 46C321 55 319 62 313 68L288 89C283 93 281 98 281 104L279 135C278 144 273 150 265 153L235 163C229 165 224 169 222 174L208 204C204 211 198 215 190 215L156 214C150 214 145 216 141 220L118 242C111 247 103 248 96 245L66 233C60 231 54 231 49 233L17 246C11 249 5 248 0 245Z"/>
-    <path class="logo-patch p3" fill="#c7aa91" d="M170 512C173 506 177 503 183 501L194 498C200 496 204 493 207 487L212 478C216 472 221 468 228 468L244 469C249 469 253 467 256 464L266 456C272 451 280 450 287 453L298 458C303 459 307 459 312 457L323 453C330 450 339 451 345 456L360 468L371 486C374 492 374 498 372 503L369 512Z"/>
-    <path class="logo-patch p2" fill="#77604d" d="M512 275L506 274C498 272 491 276 487 281L474 300C471 305 466 308 460 309L439 312C431 314 424 319 422 327L417 348C415 354 412 358 407 361L388 372C381 376 377 383 378 392L381 414C382 420 380 426 376 430L363 446C358 452 357 460 360 467L371 486C374 492 374 498 372 503L369 512H512Z"/>
-    <circle class="logo-dot d1" cx="172" cy="256" r="30" fill="#c5a88e"/>
-    <circle class="logo-dot d2" cx="256" cy="256" r="30" fill="#a98a72"/>
-    <circle class="logo-dot d3" cx="340" cy="256" r="30" fill="#87654a"/>
-  </g>
-</svg></div>
-          <span class="chip chip-1"><b class="shape"></b>Темы</span>
-          <span class="chip chip-2"><b class="shape"></b>Плагины</span>
-          <span class="chip chip-3"><b class="shape"></b>Шрифты</span>
-        </div>
-      </div>
-      <p class="version-line" id="og-version" hidden>
-        Последняя версия: <strong id="og-version-tag">—</strong>
-        <span id="og-version-meta"></span>
-      </p>    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-group"><span>Темы и палитры</span><i></i><span>Градиент профиля</span><i></i><span>Бейджи</span><i></i><span>Плагины exteraGram</span><i></i><span>Шрифты</span><i></i><span>Снежинки</span><i></i></div>
-        <div class="marquee-group"><span>Темы и палитры</span><i></i><span>Градиент профиля</span><i></i><span>Бейджи</span><i></i><span>Плагины exteraGram</span><i></i><span>Шрифты</span><i></i><span>Снежинки</span><i></i></div>
-      </div>
+      </div></div>
     </div>
+  </section>
 
-    <section class="section wrap" id="features">
-      <div class="section-head reveal">
-        <h2>Возможности</h2>
-        <p>То, что делает приложение вашим.</p>
-      </div>
-      <div class="grid">
-        <article class="card reveal" style="--i:0">
-          <div class="demo demo-palette" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-          <h3>Темы и палитры</h3>
-          <p>Подберите цвета интерфейса под своё настроение и привычки.</p>
-        </article>
-        <article class="card reveal" style="--i:1">
-          <div class="demo demo-profile" aria-hidden="true"><span class="avatar"></span><span class="lines"><i></i><i></i></span></div>
-          <h3>Градиент профиля</h3>
-          <p>Мягкий цветовой переход, с которым профиль выглядит по-своему.</p>
-        </article>
-        <article class="card reveal" style="--i:2">
-          <div class="demo demo-badge" aria-hidden="true"><span class="seal"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></div>
-          <h3>Бейджи</h3>
-          <p>Отметки рядом с именем показывают роль человека в проекте.</p>
-        </article>
-        <article class="card reveal" style="--i:0">
-          <div class="demo demo-plugins" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <h3>Плагины exteraGram</h3>
-          <p>Поддержка плагинов exteraGram позволяет расширять приложение.</p>
-        </article>
-        <article class="card reveal" style="--i:1">
-          <div class="demo demo-fonts" aria-hidden="true"><span>Aa</span><span>Яя</span></div>
-          <h3>Шрифты</h3>
-          <p>Выберите начертание, которое вам удобно читать каждый день.</p>
-        </article>
-        <article class="card reveal" style="--i:2">
-          <div class="demo demo-snow" aria-hidden="true"><i style="--x:43%;--s:5px;--t:4.9s;--d:-0.3s;--w:10px"></i><i style="--x:14%;--s:6px;--t:5.5s;--d:-6.4s;--w:-11px"></i><i style="--x:6%;--s:4px;--t:5.0s;--d:-0.5s;--w:-19px"></i><i style="--x:72%;--s:7px;--t:3.7s;--d:-4.0s;--w:-10px"></i><i style="--x:82%;--s:9px;--t:5.5s;--d:-0.4s;--w:13px"></i><i style="--x:52%;--s:4px;--t:6.9s;--d:-0.3s;--w:-16px"></i><i style="--x:39%;--s:7px;--t:4.0s;--d:-0.8s;--w:-5px"></i><i style="--x:73%;--s:10px;--t:5.9s;--d:-0.7s;--w:12px"></i><i style="--x:83%;--s:5px;--t:4.8s;--d:-3.8s;--w:-20px"></i><i style="--x:74%;--s:4px;--t:5.7s;--d:-3.5s;--w:10px"></i><i style="--x:56%;--s:10px;--t:4.6s;--d:-4.1s;--w:5px"></i><i style="--x:48%;--s:6px;--t:4.4s;--d:-1.3s;--w:-9px"></i><i style="--x:12%;--s:8px;--t:4.6s;--d:-3.5s;--w:-3px"></i><i style="--x:95%;--s:7px;--t:4.5s;--d:-6.9s;--w:-17px"></i><i style="--x:67%;--s:7px;--t:4.1s;--d:-2.4s;--w:7px"></i><i style="--x:55%;--s:4px;--t:6.9s;--d:-0.5s;--w:11px"></i><i style="--x:75%;--s:10px;--t:6.6s;--d:-2.2s;--w:20px"></i><i style="--x:46%;--s:8px;--t:5.2s;--d:-5.6s;--w:-20px"></i><i style="--x:13%;--s:6px;--t:5.2s;--d:-4.6s;--w:-21px"></i><i style="--x:95%;--s:9px;--t:4.6s;--d:-4.0s;--w:19px"></i><i style="--x:59%;--s:6px;--t:6.0s;--d:-6.2s;--w:-2px"></i><i style="--x:4%;--s:7px;--t:4.7s;--d:-4.3s;--w:7px"></i></div>
-          <h3>Праздничные снежинки</h3>
-          <p>Немного зимнего настроения прямо в интерфейсе.</p>
-        </article>
-      </div>
-      <p class="version-line" id="og-version" hidden>
-        Последняя версия: <strong id="og-version-tag">—</strong>
-        <span id="og-version-meta"></span>
-      </p>    </section>
-
-    <section class="section wrap" id="badges">
-      <div class="panel badges-panel reveal">
-        <div class="section-head">
-          <h2>Бейджи</h2>
-          <p>Роли участников проекта и сообщества.</p>
-        </div>
-        <ul class="pills">
-          <li class="reveal pop" style="--i:0"><span class="pill pill-1"><b class="shape"></b>Administrator</span></li>
-          <li class="reveal pop" style="--i:1"><span class="pill pill-2"><b class="shape"></b>OtherOwner</span></li>
-          <li class="reveal pop" style="--i:2"><span class="pill pill-3"><b class="shape"></b>Supporter</span></li>
-          <li class="reveal pop" style="--i:3"><span class="pill pill-4"><b class="shape"></b>Tester</span></li>
-          <li class="reveal pop" style="--i:4"><span class="pill pill-5"><b class="shape"></b>Developer</span></li>
-        </ul>
-      </div>
-      <p class="version-line" id="og-version" hidden>
-        Последняя версия: <strong id="og-version-tag">—</strong>
-        <span id="og-version-meta"></span>
-      </p>    </section>
-
-    <section class="section wrap" id="releases" hidden>
-    <div class="section-head reveal">
-      <h2>Обновления</h2>
-      <p>Последние релизы прямо из GitHub.</p>
+  <section class="sec" id="features">
+    <h2>Возможности</h2>
+    <p class="sec-sub">То, что делает приложение вашим.</p>
+    <div class="grid">
+      <div class="card"><div class="ic"><svg><use href="#i-palette"/></svg></div><h3>Темы и палитры</h3><p>Подберите цвета интерфейса под своё настроение и привычки.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-person"/></svg></div><h3>Градиент профиля</h3><p>Мягкий цветовой переход, с которым профиль выглядит по-своему.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-badge"/></svg></div><h3>Бейджи</h3><p>Отметки рядом с именем показывают роль человека в проекте.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-plug"/></svg></div><h3>Плагины exteraGram</h3><p>Поддержка плагинов exteraGram позволяет расширять приложение.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-font"/></svg></div><h3>Шрифты</h3><p>Выберите начертание, которое вам удобно читать каждый день.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-snow"/></svg></div><h3>Праздничные снежинки</h3><p>Немного зимнего настроения прямо в интерфейсе.</p></div>
     </div>
+  </section>
+
+  <section class="sec" id="badges">
+    <h2>Бейджи</h2>
+    <p class="sec-sub">Роли участников проекта и сообщества.</p>
+    <div class="badge-demo">
+      <span class="og-badge" style="--c:#C27A5E"><svg class="seal" viewBox="0 0 24 24"><use href="#i-seal"/><path class="tick" d="M7.6 12.3l3 3 5.8-6"/></svg>Administrator</span>
+      <span class="og-badge" style="--c:#D1A24F"><svg class="seal" viewBox="0 0 24 24"><use href="#i-seal"/><path class="tick" d="M7.6 12.3l3 3 5.8-6"/></svg>OtherOwner</span>
+      <span class="og-badge" style="--c:#C4799A"><svg class="seal" viewBox="0 0 24 24"><use href="#i-seal"/><path class="tick" d="M7.6 12.3l3 3 5.8-6"/></svg>Supporter</span>
+      <span class="og-badge" style="--c:#8FA67D"><svg class="seal" viewBox="0 0 24 24"><use href="#i-seal"/><path class="tick" d="M7.6 12.3l3 3 5.8-6"/></svg>Tester</span>
+      <span class="og-badge" style="--c:#7E9DB3"><svg class="seal" viewBox="0 0 24 24"><use href="#i-seal"/><path class="tick" d="M7.6 12.3l3 3 5.8-6"/></svg>Developer</span>
+    </div>
+  </section>
+
+  <section class="sec" id="releases" hidden>
+    <h2>Обновления</h2>
+    <p class="sec-sub">Последние релизы прямо из GitHub.</p>
     <ul class="releases" id="og-releases"></ul>
   </section>
-  <section class="section wrap" id="support">
-      <div class="support reveal">
-        <span class="support-blob sb-1" aria-hidden="true"></span>
-        <span class="support-blob sb-2" aria-hidden="true"></span>
-        <div class="support-text">
-          <h2>Поддержать проект</h2>
-          <p>Если OtherGram вам полезен, его можно поддержать через бота. По вопросам пишите <a href="https://t.me/feath3red" target="_blank" rel="noopener">@feath3red</a>.</p>
-          <div class="actions">
-            <a class="btn btn-primary magnetic" href="https://t.me/OtherStarBot" target="_blank" rel="noopener">Открыть бота</a>
-            <a class="btn btn-outline magnetic" href="https://t.me/feath3red" target="_blank" rel="noopener">@feath3red</a>
-          </div>
-        </div>
-        <div class="heart-wrap" aria-hidden="true">
-          <span class="heart-ring"></span><span class="heart-ring"></span>
-          <span class="heart-shape"><svg viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10.200A4.100 4.100 0 0 1 12 7.400a4.100 4.100 0 0 1 7.500 2.400C19.500 15.400 12 20 12 20z"/></svg></span>
+  <section class="sec" id="support">
+    <div class="support">
+      <div>
+        <h2>Поддержать проект</h2>
+        <p>Если OtherGram вам полезен, его можно поддержать через бота. По вопросам пишите <a href="https://t.me/feath3red" target="_blank" rel="noopener">@feath3red</a>.</p>
+        <div class="btn-row">
+          <a class="btn btn-filled rpl" href="https://t.me/OtherStarBot" target="_blank" rel="noopener">Открыть бота</a>
+          <a class="btn btn-outline rpl" href="https://t.me/feath3red" target="_blank" rel="noopener">@feath3red</a>
         </div>
       </div>
-      <p class="version-line" id="og-version" hidden>
-        Последняя версия: <strong id="og-version-tag">—</strong>
-        <span id="og-version-meta"></span>
-      </p>    </section>
-  </main>
-
-  <footer class="footer">
-    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 40C240 80 480 0 720 40S1200 80 1440 40V80H0Z"/>
-    </svg>
-    <div class="footer-body">
-      <div class="wrap footer-row">
-        <p class="brand"><svg class="logo logo-sm" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
-  <defs><clipPath id="clip-foot"><rect width="512" height="512" rx="119"/></clipPath></defs>
-  <g clip-path="url(#clip-foot)">
-    <rect width="512" height="512" fill="#dfcbb2"/>
-    <path class="logo-patch p1" fill="#c2aa93" d="M0 0H311C307 4 308 10 309 16L319 46C321 55 319 62 313 68L288 89C283 93 281 98 281 104L279 135C278 144 273 150 265 153L235 163C229 165 224 169 222 174L208 204C204 211 198 215 190 215L156 214C150 214 145 216 141 220L118 242C111 247 103 248 96 245L66 233C60 231 54 231 49 233L17 246C11 249 5 248 0 245Z"/>
-    <path class="logo-patch p3" fill="#c7aa91" d="M170 512C173 506 177 503 183 501L194 498C200 496 204 493 207 487L212 478C216 472 221 468 228 468L244 469C249 469 253 467 256 464L266 456C272 451 280 450 287 453L298 458C303 459 307 459 312 457L323 453C330 450 339 451 345 456L360 468L371 486C374 492 374 498 372 503L369 512Z"/>
-    <path class="logo-patch p2" fill="#77604d" d="M512 275L506 274C498 272 491 276 487 281L474 300C471 305 466 308 460 309L439 312C431 314 424 319 422 327L417 348C415 354 412 358 407 361L388 372C381 376 377 383 378 392L381 414C382 420 380 426 376 430L363 446C358 452 357 460 360 467L371 486C374 492 374 498 372 503L369 512H512Z"/>
-    <circle class="logo-dot d1" cx="172" cy="256" r="30" fill="#c5a88e"/>
-    <circle class="logo-dot d2" cx="256" cy="256" r="30" fill="#a98a72"/>
-    <circle class="logo-dot d3" cx="340" cy="256" r="30" fill="#87654a"/>
-  </g>
-</svg><span>OtherGram © cleveroze · @feath3red</span></p>
-        <nav class="footer-links" aria-label="Ссылки проекта">
-          <a href="https://github.com/cleveroze/OtherGram" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://t.me/OtherReleases" target="_blank" rel="noopener">Канал</a>
-          <a href="https://t.me/OtherStarBot" target="_blank" rel="noopener">Бот</a>
-        </nav>
-      </div>
+      <div class="heart" aria-hidden="true"><svg><use href="#i-heart"/></svg></div>
     </div>
-  </footer>
+  </section>
+</main>
+
+<footer>
+  <span class="logo-img" role="img" aria-label="Логотип OtherGram"></span>
+  <p><strong>OtherGram</strong> © cleveroze · @feath3red</p>
+  <div class="link-chips">
+    <a class="chip-link rpl" href="https://github.com/cleveroze/OtherGram" target="_blank" rel="noopener"><svg><use href="#i-code"/></svg>GitHub</a>
+    <a class="chip-link rpl" href="https://t.me/OtherReleases" target="_blank" rel="noopener"><svg><use href="#i-send"/></svg>Канал</a>
+    <a class="chip-link rpl" href="https://t.me/OtherStarBot" target="_blank" rel="noopener"><svg><use href="#i-heart"/></svg>Бот</a>
+  </div>
+  <p>Независимый проект с открытым исходным кодом. Не является официальным приложением Telegram.</p>
+</footer>
+
+<a class="fab rpl" href="https://github.com/cleveroze/OtherGram/releases/latest" target="_blank" rel="noopener" aria-label="Скачать OtherGram"><svg><use href="#i-download"/></svg>Скачать</a>
+
+<script src="app.js"></script>
 </body>
 </html>
